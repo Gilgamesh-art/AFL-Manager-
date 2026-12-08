@@ -1,88 +1,377 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101a27"><meta name="description" content="A fictional Australian football management simulation."><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Footy Manager — AFL Simulation</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AFL Manager</title>
 <style>
-:root{--bg:#0d1520;--panel:#172333;--panel2:#1d2c3f;--line:#2c4057;--ink:#edf3f8;--muted:#9fb0c2;--accent:#d8b46a;--good:#78c7a2;--bad:#e58b83;--radius:15px}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:11px;padding:11px 15px;background:var(--panel2);color:var(--ink)}button.primary{background:var(--accent);border-color:var(--accent);color:#18202a;font-weight:750}button:disabled{opacity:.45;cursor:default}.shell{max-width:1050px;margin:auto;padding:16px 14px 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0 16px;border-bottom:1px solid var(--line)}.brand{font-weight:850;letter-spacing:.08em;font-size:13px;color:var(--accent)}.subbrand{font-size:12px;color:var(--muted)}.top-actions{display:flex;gap:7px;flex-wrap:wrap}.top-actions button{padding:8px 10px;font-size:12px}.hero{padding:26px 0 16px}.eyebrow{font-size:11px;letter-spacing:.16em;color:var(--accent);font-weight:800;text-transform:uppercase}.hero h1{font-size:clamp(28px,6vw,46px);line-height:1.04;margin:8px 0}.hero p{color:var(--muted);max-width:650px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:12px 0}.panel h2,.panel h3{margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:var(--panel2);border-radius:12px;padding:12px}.stat small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em}.stat strong{font-size:23px}.field{display:flex;flex-direction:column;gap:5px;margin:10px 0}.field label{font-size:12px;color:var(--muted)}input,select,textarea{width:100%;border:1px solid var(--line);background:#101b29;color:var(--ink);border-radius:10px;padding:11px}textarea{min-height:80px;resize:vertical}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.tabs{display:flex;gap:6px;overflow:auto;padding:12px 0}.tabs button{white-space:nowrap;font-size:12px;padding:8px 11px}.tabs button.active{border-color:var(--accent);color:var(--accent)}.muted{color:var(--muted)}.small{font-size:12px}.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 8px;font-size:11px;color:var(--muted);margin:2px}.clubbar{height:6px;background:var(--accent);border-radius:8px;margin:13px 0}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:500px;font-size:13px}th,td{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.08em}.you{color:var(--accent);font-weight:800}.modifier-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.modifier{display:flex;gap:8px;align-items:flex-start;padding:10px;background:var(--panel2);border-radius:10px;font-size:13px}.modifier input{width:auto;margin-top:3px;accent-color:var(--accent)}.modifier strong{display:block}.modifier small{color:var(--muted)}.score{font-size:18px;font-weight:800}.result{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.result:last-child{border:0}.notice{border-left:3px solid var(--accent);padding:9px 12px;background:#1a2939;border-radius:0 9px 9px 0;color:var(--muted);font-size:13px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.actions button{flex:1;min-width:120px}.hidden{display:none!important}.loading{position:fixed;inset:0;background:#0d1520;display:grid;place-items:center;z-index:5;text-align:center;padding:20px}.spinner{width:32px;height:32px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 12px}@keyframes spin{to{transform:rotate(360deg)}}.error{color:var(--bad);white-space:pre-wrap}.footer{color:var(--muted);font-size:11px;margin:25px 0 0;text-align:center}@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.modifier-list{grid-template-columns:repeat(3,minmax(0,1fr))}.shell{padding:20px 24px 50px}.panel{padding:20px}}
+  :root { --bg:#0e1f17; --panel:#15291f; --line:#27463a; --text:#e9efe6; --dim:#9db3a5; --accent:#f2c94c; --good:#6fcf97; --bad:#eb5757; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: #0a1710; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  header h1 { font-size: 18px; margin: 0 8px 0 0; color: var(--accent); letter-spacing: .5px; }
+  header .spacer { flex: 1; }
+  button { background: #1d3a2d; color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font-size: 14px; cursor: pointer; }
+  button:hover { background: #26503d; }
+  button.primary { background: var(--accent); color: #1b1b1b; border-color: var(--accent); font-weight: 700; }
+  button.primary:hover { background: #ffd966; }
+  button:disabled { opacity: .45; cursor: default; }
+  main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .screen { display: none; flex: 1; min-height: 0; }
+  .screen.active { display: flex; flex-direction: column; }
+  /* menu */
+  #menu, #clubs { padding: 16px; overflow: auto; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin: 0 auto 12px; max-width: 760px; }
+  .card h2 { margin: 0 0 8px; font-size: 18px; }
+  .muted { color: var(--dim); font-size: 14px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .clubgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; max-width: 1100px; margin: 0 auto; }
+  .club { text-align: left; padding: 12px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); }
+  .club:hover { border-color: var(--accent); }
+  .club b { font-size: 16px; }
+  .club .tag { display: inline-block; font-size: 12px; padding: 2px 7px; border-radius: 99px; margin-top: 6px; background: #22402f; color: var(--dim); }
+  .tag.rebuild { background: #3d3a1c; color: #f2dc7d; } .tag.mismatch { background: #4a2a2a; color: #f2a0a0; } .tag.ideal { background: #1f4a33; color: #8be0b0; }
+  /* game */
+  #out { flex: 1; min-height: 0; overflow-y: auto; padding: 10px 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; line-height: 1.38; white-space: pre-wrap; word-break: break-word; }
+  #out .l { display: block; }
+  #out .h { color: var(--accent); font-weight: 700; }
+  #out .news { color: #7fd6ff; }
+  #out .flag { color: var(--accent); font-weight: 700; }
+  #out .me { color: var(--good); }
+  #out .ans { color: #b9a7ff; }
+  #out .err { color: var(--bad); }
+  #out .prompt { color: var(--dim); }
+  #dock { border-top: 1px solid var(--line); background: #0a1710; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); }
+  #quick { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  #quick button { padding: 7px 10px; font-size: 13px; }
+  #inputrow { display: flex; gap: 8px; }
+  #answer { flex: 1; font-size: 16px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: #10261b; color: var(--text); font-family: ui-monospace, Menlo, Consolas, monospace; }
+  #answer:disabled { opacity: .5; }
+  #status { color: var(--dim); font-size: 13px; padding: 6px 12px; }
+  #toast { position: fixed; right: 12px; top: 56px; background: #1f4a33; color: #bff0d0; padding: 6px 10px; border-radius: 8px; font-size: 12px; opacity: 0; transition: opacity .3s; pointer-events: none; }
+  #toast.show { opacity: 1; }
+  #warn { display:none; background:#4a2a2a; color:#ffd6d6; padding:10px 14px; border-bottom:1px solid #7a3b3b; font-size:14px; }
+  select { background:#10261b; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:7px; font-size:14px; }
 </style>
-<script>
-// Register the offline worker before loading Pyodide. On the first visit, reload
-// once after activation so the large runtime downloads are cached by the worker.
-(async()=>{if(!('serviceWorker' in navigator))return;try{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready;if(!navigator.serviceWorker.controller&&!sessionStorage.getItem('afl-sw-reloaded')){sessionStorage.setItem('afl-sw-reloaded','1');location.reload();}}catch(e){console.warn('Offline support could not be enabled:',e);}})();
-</script>
 </head>
 <body>
-<div id="loading" class="loading"><div><div class="spinner"></div><strong>Loading the AFL simulation engine…</strong><p class="muted small">Python is starting in your browser. The first load can take a little while.</p></div></div>
-<div class="shell">
-<div id="offlineStatus" class="notice small" style="margin-top:10px">Offline-ready app: connect to the internet for the first load so the game engine can be cached.</div>
-<header class="top"><div><div class="brand">FOOTY MANAGER</div><div class="subbrand">A fictional Australian football league</div></div><div class="top-actions"><button id="installBtn" class="hidden">Install app</button><button id="saveBtn">Save</button><button id="loadBtn">Load</button><button id="newBtn">New game</button></div></header>
+<header>
+  <h1>AFL MANAGER</h1>
+  <button id="btnMenu">Menu</button>
+  <button id="btnHelp">Help</button>
+  <span class="spacer"></span>
+  <button id="btnSave" title="Download your saved game as a file">Download save</button>
+  <button id="btnCopy" title="Copy everything on screen (handy for sending me an error)">Copy log</button>
+</header>
+<div id="warn"></div>
+<div id="toast">Saved</div>
 <main>
-<section id="startView">
- <div class="hero"><div class="eyebrow">AFL management simulation</div><h1>Build a club.<br>Shape a season.</h1><p>Take charge of a fictional club, choose its football identity, manage matchday tactics and try to build a premiership side across multiple seasons.</p></div>
- <div class="panel"><h2>Start your career</h2><div class="field"><label for="styleSelect">Playing style</label><select id="styleSelect"></select></div><div class="field"><label for="seedInput">League seed (optional — same seed recreates the same starting league)</label><input id="seedInput" type="number" value="2026"></div><button class="primary" id="startBtn">Create league</button><p class="muted small">14 clubs · 22 home-and-away matches · top-six finals · contracts, free agency, draft and player development.</p></div>
-</section>
-<section id="gameView" class="hidden">
- <div class="row" style="justify-content:space-between"><div><div class="eyebrow" id="seasonLabel">SEASON 1</div><h1 id="clubTitle" style="margin:4px 0">Your Club</h1><div id="clubMeta" class="muted small"></div></div><div class="tag" id="phaseTag">ROUND</div></div>
- <nav class="tabs"><button data-tab="match" class="active">Matchday</button><button data-tab="ladder">Ladder</button><button data-tab="players">Players</button><button data-tab="history">Career</button></nav>
- <div id="tab-match">
-  <div class="panel" id="fixturePanel"><div class="eyebrow" id="roundEyebrow">ROUND 1</div><h2 id="fixtureTitle">Opponent</h2><div id="fixtureMeta" class="muted"></div><div class="grid" style="margin-top:12px"><div class="stat"><small>Style matchup</small><strong id="styleEdge">—</strong><div id="styleEdgeText" class="small muted"></div></div><div class="stat"><small>Cohesion</small><strong id="cohesion">—</strong><div id="record" class="small muted"></div></div></div><p id="lineupNote" class="muted small"></p></div>
-  <div class="panel" id="tacticsPanel"><h2>Match tactics</h2><p class="muted small">Choose up to two tactical modifiers for this round. Fit values are the engine's style synergy values.</p><div id="modifierList" class="modifier-list"></div><p id="clashWarning" class="notice hidden"></p><div class="actions"><button class="primary" id="playRoundBtn">Play round</button></div></div>
-  <div class="panel hidden" id="resultsPanel"><h2 id="resultsTitle">Round results</h2><div id="resultsList"></div><div class="actions"><button class="primary" id="afterResultsBtn">Continue</button></div></div>
-  <div class="panel hidden" id="finalsPanel"><div class="eyebrow">HOME & AWAY COMPLETE</div><h2>Finals series</h2><p class="muted">The top six enter the finals. Choose up to two modifiers; the same selection will be used in every finals match involving your club.</p><div id="finalsSummary"></div><div id="finalsModifiers" class="modifier-list"></div><div class="actions"><button class="primary" id="playFinalsBtn">Simulate finals</button></div></div>
-  <div class="panel hidden" id="offseasonPanel"><div class="eyebrow">SEASON COMPLETE</div><h2 id="premierTitle">Premiers</h2><p class="muted">Review the squad and make your off-season decisions. The underlying engine handles ageing, contracts, free agency, the draft and the salary-cap lock.</p><div id="offseasonSummary"></div>
-   <div class="field"><label for="offStyle">Playing style — leave unchanged to stay with your current system</label><select id="offStyle"></select></div>
-   <div class="field"><label for="trainingInput">Training focuses (one per line; e.g. <code>5 sharpen Marking</code>, <code>12 broaden</code>, <code>8 learn Winger</code>)</label><textarea id="trainingInput" placeholder="Leave blank to let the engine use its automatic training plan"></textarea></div>
-   <div class="field"><label for="listCuts">Optional list-management cuts (player numbers from the player list)</label><input id="listCuts" placeholder="e.g. 3 8"></div>
-   <div class="field"><label for="resignInput">Re-sign out-of-contract players (numbers from the expiring list)</label><input id="resignInput" placeholder="e.g. 1 3f 2b"></div>
-   <div class="field"><label for="freeAgencyInput">Free-agency bids (numbers from the free-agent shortlist in the season log)</label><input id="freeAgencyInput" placeholder="e.g. 2 5b"></div>
-   <div class="field"><label for="capCuts">If the cap is exceeded at final lodgement, players to cut (numbers from the cap screen)</label><input id="capCuts" placeholder="e.g. 1 4"></div>
-   <div class="actions"><button id="previewOffseasonBtn">Preview off-season decisions</button><button class="primary" id="offseasonBtn">Complete off-season & start next season</button></div>
-   <pre id="offseasonLog" class="small muted" style="white-space:pre-wrap;max-height:360px;overflow:auto"></pre>
-  </div>
- </div>
- <div id="tab-ladder" class="panel hidden"><h2>League ladder</h2><div id="ladderTable" class="tablewrap"></div></div>
- <div id="tab-players" class="panel hidden"><h2>Your playing list</h2><p class="muted small">Ratings are the engine's position-weighted overalls.</p><div id="playersTable" class="tablewrap"></div></div>
- <div id="tab-history" class="panel hidden"><h2>Career history</h2><div id="historyList"></div></div>
-</section>
-<div id="errorBox" class="error small"></div>
-</main><div class="footer">Simulation engine: your supplied Python file, loaded unchanged through Pyodide. Browser interface by ChatGPT.</div>
-</div>
-<script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
+  <section id="menu" class="screen active">
+    <div class="card">
+      <h2>Welcome, coach</h2>
+      <p class="muted">14 clubs, a 22-round season, finals, a draft, trades, contracts and a salary cap. Your game saves itself after every round in this browser.</p>
+      <p id="status">Starting up...</p>
+      <div class="row">
+        <button id="btnNew" class="primary" disabled>New game</button>
+        <button id="btnContinue" disabled>Continue saved game</button>
+        <label class="muted">or load a save file: <input type="file" id="fileLoad" accept=".json,.txt"></label>
+      </div>
+      <p id="saveinfo" class="muted"></p>
+    </div>
+    <div class="card muted">
+      <b>How to play:</b> the game talks to you in text and waits for you to answer. Buttons appear above the box for the usual choices, or just type.
+      Each round: <b>Enter</b> plays it, <b>t</b> picks your team, <b>m</b> changes tactics, <b>p 5</b> shows player 5. Press <b>Help</b> any time.
+      <br><br>Works best in the latest Chrome or Edge on a computer (or Android Chrome).
+    </div>
+  </section>
+
+  <section id="clubs" class="screen">
+    <div class="card">
+      <h2>Choose your club</h2>
+      <p class="muted">Each club starts in a different situation. The lists are made fresh for each new game.</p>
+      <div class="row">
+        <label class="muted">Watch matches:
+          <select id="watch">
+            <option value="finals" selected>Finals only (rest are quick results)</option>
+            <option value="all">Every match, quarter by quarter</option>
+            <option value="none">Never (results only)</option>
+          </select>
+        </label>
+        <button id="btnReroll">Make a different league</button>
+        <button id="btnBack">Back</button>
+      </div>
+    </div>
+    <div id="clubgrid" class="clubgrid"></div>
+  </section>
+
+  <section id="game" class="screen">
+    <div id="out"></div>
+    <div id="dock">
+      <div id="quick"></div>
+      <div id="inputrow">
+        <input id="answer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type here, then press Enter" disabled>
+        <button id="btnSend" class="primary" disabled>Send</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ the glue that lets the game talk to this page (runs inside Python) ============ -->
+<script id="bridge-py" type="text/plain">
+import sys, json, js
+from pyodide.ffi import run_sync
+if "/home/pyodide" not in sys.path:
+    sys.path.insert(0, "/home/pyodide")
+import afl_sim_all_in_one as game
+
+def web_say(text=""):
+    js.gameSay(str(text))
+
+def web_ask(prompt):
+    return str(run_sync(js.gameAsk(str(prompt))))
+
+def web_save(state):
+    js.gameSave(game.save_state(state), int(state["season"]), int(state["round"]), str(state["human_team"]))
+
+def menu_json(seed):
+    return json.dumps(game.club_menu(int(seed)))
+
+def new_game(seed, club, watch):
+    game.play_season_interactive(seed=int(seed), ask=web_ask, say=web_say, seasons=60, watch=str(watch), club=str(club), on_save=web_save)
+
+def continue_game(text, watch):
+    state = game.load_state(str(text))
+    game.play_season_interactive(resume=state, ask=web_ask, say=web_say, seasons=state["season"] + 60, watch=str(watch), on_save=web_save)
+</script>
+
 <script>
-let pyodide=null, apiReady=false, current=null, lastSnapshot=null;
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function showError(e){$('errorBox').textContent=String(e);}
-async function pyCall(expression){if(!apiReady)throw new Error('The Python engine is not ready yet.');const raw=await pyodide.runPythonAsync(`import json\njson.dumps(${expression})`);return JSON.parse(raw);}
-async function pyValue(expression){if(!apiReady)throw new Error('The Python engine is not ready yet.');return await pyodide.runPythonAsync(expression);}
-function setTab(tab){document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));['match','ladder','players','history'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==tab));}
-function checkedMods(container){return [...$(container).querySelectorAll('input:checked')].map(x=>x.value);}
-function modifierMarkup(items,container){$(container).innerHTML=items.map((m,i)=>`<label class="modifier"><input type="checkbox" value="${esc(m.name)}"><span><strong>${esc(m.name)}</strong><small>${esc(m.category)} · fit ${m.fit>0?'+':''}${m.fit}</small></span></label>`).join('');$(container).querySelectorAll('input').forEach(x=>x.addEventListener('change',()=>{const chosen=checkedMods(container);if(chosen.length>2)x.checked=false;updateClash(container); }));}
-async function updateClash(container){const selected=checkedMods(container);const result=await pyCall(`api.modifier_check(${JSON.stringify(selected)})`);const el=container==='modifierList'?'clashWarning':'finalsSummary';if(container==='modifierList'){$(el).classList.toggle('hidden',!result.conflict);$(el).textContent=result.conflict?`These modifiers clash: the engine applies a ${result.penalty}-point penalty.`:'';}}
-function table(headers,rows){return `<table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`;}
-function render(s){current=s;lastSnapshot=s;if(!s.started){$('startView').classList.remove('hidden');$('gameView').classList.add('hidden');return;}$('startView').classList.add('hidden');$('gameView').classList.remove('hidden');$('seasonLabel').textContent='SEASON '+s.season;$('clubTitle').textContent=s.club.name;$('clubMeta').textContent=`${s.club.region} · ${s.club.style} · Coach ${s.club.coach_dev} · Facilities ${s.club.facilities}`;$('phaseTag').textContent=s.phase.toUpperCase();$('ladderTable').innerHTML=table(['#','Club','Region','W-L-D','Pts','%','Style'],s.ladder.map(t=>`<tr class="${t.is_user?'you':''}"><td>${t.position}</td><td>${esc(t.club)}${t.is_user?' ★':''}</td><td>${esc(t.region)}</td><td>${t.wins}-${t.losses}-${t.draws}</td><td>${t.points}</td><td>${t.percentage.toFixed(1)}</td><td>${esc(t.style)}</td></tr>`));$('playersTable').innerHTML=table(['#','Player','Position','Age','Ovr','Type','Contract'],s.players.map((p,i)=>`<tr><td>${i+1}</td><td>${esc(p.name)}</td><td>${esc(p.position)}</td><td>${p.age}</td><td><b>${p.overall.toFixed(0)}</b></td><td>${esc(p.tag)}</td><td>$${p.salary}k · ${p.contract_years}y</td></tr>`));$('historyList').innerHTML=s.history.length?s.history.map(h=>`<div class="result"><span>Season ${h.season} · ${esc(h.human_style)}<br><small class="muted">Finished ${h.human_position} · ${esc(h.human_record)}</small></span><b>${esc(h.premier)}${h.premier===s.club.name?' ★':''}</b></div>`).join(''):'<p class="muted">Your career history will appear here after the first season.</p>';
- const fixture=s.fixture;if(fixture){$('roundEyebrow').textContent=`ROUND ${fixture.round} OF ${fixture.rounds}`;$('fixtureTitle').textContent=`${fixture.venue==='HOME'?'vs':'at'} ${fixture.opponent}`;$('fixtureMeta').textContent=`${fixture.venue} · ${fixture.opponent_region} · ${fixture.opponent_style}`;$('styleEdge').textContent=(fixture.style_edge>0?'+':'')+fixture.style_edge;$('styleEdgeText').textContent=fixture.style_edge_text;$('cohesion').textContent=fixture.cohesion_stage;$('record').textContent=`${fixture.record} · cohesion ${fixture.cohesion_modifier>0?'+':''}${fixture.cohesion_modifier}`;$('lineupNote').textContent=`Your automatically selected matchday 18 has ${fixture.out_of_position} player(s) out of position.`;modifierMarkup(fixture.modifiers,'modifierList');$('fixturePanel').classList.remove('hidden');$('tacticsPanel').classList.remove('hidden');$('finalsPanel').classList.add('hidden');$('offseasonPanel').classList.add('hidden');$('resultsPanel').classList.toggle('hidden',!s.last_results.length);if(s.last_results.length)renderResults(s.last_results);}
- else{$('fixturePanel').classList.add('hidden');$('tacticsPanel').classList.add('hidden');$('resultsPanel').classList.add('hidden');if(s.phase==='finals'){$('finalsPanel').classList.remove('hidden');$('offseasonPanel').classList.add('hidden');$('finalsSummary').innerHTML=`<p class="muted">Home-and-away ladder complete. Your final position: ${s.ladder.find(t=>t.is_user)?.position??'—'} of ${s.ladder.length}.</p>`;modifierMarkup(s.modifiers,'finalsModifiers');}else if(s.phase==='offseason'){showOffseasonPreview();}}
+// ===================== BEGIN helpers (these are tested outside the browser) =====================
+function classifyLine(line) {
+  if (/^\s*(#{4,}|={5,})/.test(line) || /^\s*=====/.test(line)) return "h";
+  if (/^\s*NEWS:/.test(line)) return "news";
+  if (/PREMIERS:|YOU WON THE FLAG|MADE THE FINALS|FULL TIME|DONE:/.test(line)) return "flag";
+  if (/^\s*>>/.test(line)) return "me";
+  return "";
 }
-function renderResults(results){$('resultsTitle').textContent=`Round ${current.round} results`;$('resultsList').innerHTML=results.map(r=>`<div class="result"><span class="${r.is_user_match?'you':''}">${esc(r.home)} <b>${r.home_score}</b> — <b>${r.away_score}</b> ${esc(r.away)}</span>${r.is_user_match?'<span class="tag">YOUR MATCH</span>':''}</div>`).join('');}
-async function showOffseasonPreview(){const p=await pyCall('api.offseason_preview()');$('offseasonPanel').classList.remove('hidden');$('premierTitle').textContent=`${current.finals.premier} win the premiership`;$('offseasonSummary').innerHTML=`<div>${current.finals.matches.map(m=>`<div class="result"><span>${esc(m.round)} · ${esc(m.home)} ${m.home_pts} — ${m.away_pts} ${esc(m.away)}</span><b>${esc(m.winner)}</b></div>`).join('')}</div><div class="grid"><div class="stat"><small>Final position</small><strong>${current.ladder.find(t=>t.is_user)?.position}</strong></div><div class="stat"><small>Payroll</small><strong>$${p.payroll.toLocaleString()}k</strong><div class="small muted">Cap $${p.salary_cap.toLocaleString()}k</div></div><div class="stat"><small>Players out of contract</small><strong>${p.expiring.length}</strong></div><div class="stat"><small>Training focuses</small><strong>${p.training_slots}</strong></div></div><p class="muted small">${esc(p.free_agency_note)}</p><p class="small">Expiring contracts: ${p.expiring.map((x,i)=>`${i+1}. ${esc(x.name)} (${x.overall.toFixed(0)})`).join(' · ')||'None'}</p>`;$('offStyle').innerHTML=p.styles.map((st,i)=>`<option value="${i+1}" ${st===p.current_style?'selected':''}>${esc(st)}${st===p.current_style?' — current':''}</option>`).join('');}
-async function start(){try{const seed=Number($('seedInput').value)||2026;const style=$('styleSelect').value;await pyCall(`api.start_game(${seed}, ${JSON.stringify(style)})`);render(await pyCall('api.snapshot()'));setTab('match');showError('');}catch(e){showError(e);}}
-async function playRound(){try{const mods=checkedMods('modifierList');const r=await pyCall(`api.play_round(${JSON.stringify(mods)})`);render(r.snapshot);renderResults(r.results);$('resultsPanel').classList.remove('hidden');$('resultsTitle').textContent=`Round ${r.snapshot.round} results`;if(r.round_complete){$('tacticsPanel').classList.add('hidden');$('fixturePanel').classList.add('hidden');$('finalsPanel').classList.remove('hidden');$('finalsSummary').textContent='Regular season complete. Select your finals tactics below.';modifierMarkup(r.snapshot.modifiers,'finalsModifiers');}else{$('resultsPanel').classList.remove('hidden');}showError('');}catch(e){showError(e);}}
-async function playFinals(){try{const mods=checkedMods('finalsModifiers');const s=await pyCall(`api.play_finals(${JSON.stringify(mods)})`);render(s);$('finalsPanel').classList.add('hidden');await showOffseasonPreview();showError('');}catch(e){showError(e);}}
-function offseasonChoices(){return {style_choice:$('offStyle').value,training:$('trainingInput').value.split('\n').map(x=>x.trim()).filter(Boolean),list_cuts:$('listCuts').value,resign:$('resignInput').value,free_agency:$('freeAgencyInput').value,cap_cuts:$('capCuts').value};}
-async function previewOffseason(){try{const result=await pyCall(`api.preview_offseason(${JSON.stringify(offseasonChoices())})`);$('offseasonLog').textContent=result.log.join('\n');showError('');}catch(e){showError(e);}}
-async function doOffseason(){try{const result=await pyCall(`api.run_offseason(${JSON.stringify(offseasonChoices())})`);render(result.snapshot);$('offseasonPanel').classList.add('hidden');$('historyList').innerHTML+=`<details class="panel"><summary>Last off-season engine log</summary><pre class="small muted" style="white-space:pre-wrap">${esc(result.log.join('\n'))}</pre></details>`;setTab('match');showError('');}catch(e){showError(e);}}
-async function save(){try{const raw=await pyValue('api.save_state()');localStorage.setItem('footy_manager_save_v1',raw);showError('Game saved on this device.');}catch(e){showError(e);}}
-async function load(){try{const raw=localStorage.getItem('footy_manager_save_v1');if(!raw)throw new Error('No saved game found on this device.');await pyValue(`api.load_state(${JSON.stringify(raw)})`);render(await pyCall('api.snapshot()'));setTab('match');showError('Game loaded.');}catch(e){showError(e);}}
-async function boot(){try{pyodide=await loadPyodide();const engineResponse=await fetch('./afl_sim_all_in_one.py');if(!engineResponse.ok)throw new Error('Could not load afl_sim_all_in_one.py');const engineText=await engineResponse.text();pyodide.FS.writeFile('afl_sim_all_in_one.py',engineText);const apiResponse=await fetch('./web_api.py');if(!apiResponse.ok)throw new Error('Could not load web_api.py');pyodide.FS.writeFile('web_api.py',await apiResponse.text());await pyodide.runPythonAsync('import afl_sim_all_in_one as engine\nimport web_api as api');apiReady=true;$('styleSelect').innerHTML=['Contested Dominance','Chaos Ball','Precision Possession','Uncontested Marking','Wing Control','Fast Transition'].map(s=>`<option>${s}</option>`).join('');$('loading').classList.add('hidden');}catch(e){$('loading').innerHTML=`<div class="error">Could not start the game.<br>${esc(e)}<p class="muted small">Make sure all three files are in the same folder and serve them over HTTP (not by opening index.html directly).</p></div>`;}}
-let installPrompt=null;const installBtn=$('installBtn');window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;installBtn.classList.remove('hidden');});installBtn.addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installBtn.classList.add('hidden');});window.addEventListener('appinstalled',()=>{installBtn.classList.add('hidden');$('offlineStatus').textContent='App installed. Open it once while online to finish caching the game for offline use.';});
-if('serviceWorker' in navigator){navigator.serviceWorker.addEventListener('message',e=>{if(e.data?.type==='CACHE_STATUS')$('offlineStatus').textContent=e.data.message;});}
-if(!navigator.onLine)$('offlineStatus').textContent='You are offline. The app will start if its first online setup and runtime caching have completed.';
-window.addEventListener('online',()=>{$('offlineStatus').textContent='Online. Game files and runtime are being cached for offline use.';});window.addEventListener('offline',()=>{$('offlineStatus').textContent='Offline. Previously cached game files should remain available.';});
-document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
-$('startBtn').addEventListener('click',start);$('playRoundBtn').addEventListener('click',playRound);$('playFinalsBtn').addEventListener('click',playFinals);$('offseasonBtn').addEventListener('click',doOffseason);$('previewOffseasonBtn').addEventListener('click',previewOffseason);$('afterResultsBtn').addEventListener('click',()=>$('resultsPanel').classList.add('hidden'));$('saveBtn').addEventListener('click',save);$('loadBtn').addEventListener('click',load);$('newBtn').addEventListener('click',()=>{if(confirm('Start a new league? The current unsaved game will be lost.')){pyValue('api.reset_game()').then(()=>render({started:false}));}});
+// Turns a prompt such as "[Enter] play | t = pick your team | p 5 = player page" into buttons.
+function quickOptions(prompt, hintLine) {
+  const opts = [];
+  const text = (prompt || "").replace(/:\s*$/, "");
+  const parseSegs = (str) => {
+    const out = [];
+    for (const seg of str.split("|")) {
+      const m = seg.trim().match(/^\[?(Enter|[A-Za-z0-9])\]?(?=\s|=|$)\s*(?:=\s*)?(.*)$/);
+      if (!m) continue;
+      const key = m[1], rest = m[2].trim();
+      const withArg = rest.match(/^\S+\s*=\s*(.+)$/);        // like "5 = player page": needs a value from the player
+      if (key === "Enter") out.push({ send: "", label: rest || "Continue", arg: false });
+      else if (withArg) out.push({ send: key, label: withArg[1], arg: true });
+      else out.push({ send: key, label: rest ? `${key}: ${rest}` : key, arg: false });
+    }
+    return out;
+  };
+  let found = text.includes("|") ? parseSegs(text) : [];
+  if (!found.length && hintLine && hintLine.includes("|")) found = parseSegs(hintLine.replace(/^\s*[A-Z ]+:\s*/, ""));
+  for (const o of found) opts.push(o);
+  if (/\(y\/N\)/i.test(text)) return [{ send: "y", label: "Yes", arg: false }, { send: "", label: "No", arg: false }];
+  if (!opts.some(o => o.send === "" && !o.arg)) opts.unshift({ send: "", label: "Continue \u23CE", arg: false });
+  return opts;
+}
+function supportsJSPI() {
+  return typeof WebAssembly !== "undefined" && typeof WebAssembly.Suspending === "function" && typeof WebAssembly.promising === "function";
+}
+// ===================== END helpers =====================
+
+const PYODIDE_VERSION = "314.0.8";
+const PYODIDE_BASES = [
+  `https://cdn.jsdelivr.net/npm/pyodide@${PYODIDE_VERSION}/`,
+  `https://unpkg.com/pyodide@${PYODIDE_VERSION}/`
+];
+const SAVE_KEY = "afl_manager_save_v1", META_KEY = "afl_manager_meta_v1";
+
+let pyodide = null, base = null, askResolve = null, gameRunning = false, hintLine = "", transcript = [], pendingSeed = 0;
+const $ = (id) => document.getElementById(id);
+
+function show(screen) { for (const s of document.querySelectorAll(".screen")) s.classList.remove("active"); $(screen).classList.add("active"); }
+function status(t) { $("status").textContent = t; }
+function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 1200); }
+
+function appendLine(text, cls) {
+  const el = document.createElement("span");
+  el.className = "l " + (cls || classifyLine(text));
+  el.textContent = text;
+  const out = $("out");
+  out.appendChild(el);
+  transcript.push(text);
+  if (/\|/.test(text) && / = /.test(text)) hintLine = text;
+  out.scrollTop = out.scrollHeight;
+}
+window.gameSay = (t) => appendLine(String(t));
+window.gameAsk = (prompt) => new Promise((resolve) => {
+  appendLine(prompt, "prompt");
+  renderQuick(prompt);
+  $("answer").disabled = false; $("btnSend").disabled = false; $("answer").focus();
+  askResolve = resolve;
+});
+window.gameSave = (json, season, round, club) => {
+  try {
+    localStorage.setItem(SAVE_KEY, json);
+    localStorage.setItem(META_KEY, JSON.stringify({ season, round, club, when: Date.now() }));
+    toast("Saved");
+  } catch (e) { toast("Could not save (browser storage is full?)"); }
+};
+
+function renderQuick(prompt) {
+  const box = $("quick");
+  box.innerHTML = "";
+  for (const o of quickOptions(prompt, hintLine)) {
+    const b = document.createElement("button");
+    b.textContent = o.label;
+    b.onclick = () => {
+      if (o.arg) {
+        const v = window.prompt(`${o.label} -- type the number (for example 5):`, "");
+        if (v === null || v.trim() === "") return;
+        submit(`${o.send} ${v.trim()}`);
+      } else submit(o.send);
+    };
+    box.appendChild(b);
+  }
+}
+function submit(text) {
+  if (!askResolve) return;
+  const r = askResolve; askResolve = null;
+  appendLine("> " + text, "ans");
+  $("answer").value = ""; $("answer").disabled = true; $("btnSend").disabled = true; $("quick").innerHTML = "";
+  r(text);
+}
+$("btnSend").onclick = () => submit($("answer").value);
+$("answer").addEventListener("keydown", (e) => { if (e.key === "Enter") submit($("answer").value); });
+
+function showError(e) {
+  appendLine("", "");
+  appendLine("Something went wrong: " + (e && e.message ? e.message : e), "err");
+  appendLine("Your game was autosaved after the last round, so use Menu > Continue. Press 'Copy log' and send it to me if it keeps happening.", "err");
+}
+
+function loadScript(src) {
+  return new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = () => rej(new Error("could not load " + src)); document.head.appendChild(s); });
+}
+
+async function boot() {
+  if (!supportsJSPI()) {
+    const w = $("warn");
+    w.style.display = "block";
+    w.textContent = "This browser may not support what the game needs. Please use the latest Chrome or Edge (Firefox and Safari are not supported yet).";
+  }
+  try {
+    status("Loading the game engine (the first time takes about 20 seconds)...");
+    let lastErr = null;
+    for (const b of PYODIDE_BASES) {
+      try { await loadScript(b + "pyodide.js"); base = b; break; } catch (e) { lastErr = e; }
+    }
+    if (!base) throw lastErr || new Error("could not reach the engine files");
+    pyodide = await loadPyodide({ indexURL: base });
+    status("Loading the game...");
+    const src = await (await fetch("afl_sim_all_in_one.py?v=" + Date.now())).text();
+    try { pyodide.FS.mkdirTree("/home/pyodide"); } catch (e) {}
+    pyodide.FS.writeFile("/home/pyodide/afl_sim_all_in_one.py", src);
+    pyodide.runPython($("bridge-py").textContent);
+    status("Ready.");
+    $("btnNew").disabled = false;
+    refreshSaveInfo();
+  } catch (e) {
+    status("Sorry, the game could not start: " + (e && e.message ? e.message : e));
+  }
+}
+
+function refreshSaveInfo() {
+  const meta = localStorage.getItem(META_KEY);
+  const has = !!localStorage.getItem(SAVE_KEY);
+  $("btnContinue").disabled = !(has && pyodide);
+  if (has && meta) {
+    try { const m = JSON.parse(meta); $("saveinfo").textContent = `Saved game: ${m.club}, season ${m.season}, round ${m.round} (${new Date(m.when).toLocaleString()})`; } catch (e) {}
+  } else $("saveinfo").textContent = "No saved game yet.";
+}
+
+function openClubs() {
+  pendingSeed = Math.floor(Math.random() * 99999) + 1;
+  renderClubs();
+  show("clubs");
+}
+function renderClubs() {
+  const clubs = JSON.parse(pyodide.runPython(`menu_json(${pendingSeed})`));
+  const grid = $("clubgrid");
+  grid.innerHTML = "";
+  for (const c of clubs) {
+    const kind = /rebuilding/.test(c.note) ? "rebuild" : /dysfunctional/.test(c.note) ? "mismatch" : /well built/.test(c.note) ? "ideal" : "";
+    const b = document.createElement("button");
+    b.className = "club";
+    b.innerHTML = `<b></b><div class="muted"></div><div class="muted"></div><span class="tag ${kind}"></span>`;
+    b.querySelector("b").textContent = c.name;
+    b.children[1].textContent = `${c.region}  \u2022  ${c.style}`;
+    b.children[2].textContent = `List strength ${c.strength} (${c.rank} of 14)`;
+    b.querySelector(".tag").textContent = c.note || "mixed";
+    b.onclick = () => startNew(c.name);
+    grid.appendChild(b);
+  }
+}
+
+async function runGame(pythonCall) {
+  $("out").innerHTML = ""; transcript = []; hintLine = "";
+  show("game");
+  gameRunning = true;
+  try { await pyodide.runPythonAsync(pythonCall); appendLine("(The game has ended. Use Menu to start again.)", "h"); }
+  catch (e) { showError(e); }
+  gameRunning = false;
+  $("answer").disabled = true; $("btnSend").disabled = true;
+}
+function startNew(club) {
+  const watch = $("watch").value;
+  pyodide.globals.set("PICKED_CLUB", club);
+  runGame(`new_game(${pendingSeed}, PICKED_CLUB, ${JSON.stringify(watch)})`);
+}
+function continueSaved(text) {
+  pyodide.globals.set("SAVE_TEXT", text);
+  runGame(`continue_game(SAVE_TEXT, ${JSON.stringify($("watch").value)})`);
+}
+
+$("btnNew").onclick = openClubs;
+$("btnReroll").onclick = () => { pendingSeed = Math.floor(Math.random() * 99999) + 1; renderClubs(); };
+$("btnBack").onclick = () => show("menu");
+$("btnContinue").onclick = () => continueSaved(localStorage.getItem(SAVE_KEY));
+$("fileLoad").onchange = async (e) => {
+  const f = e.target.files[0]; if (!f || !pyodide) return;
+  const text = await f.text();
+  try { JSON.parse(text); } catch (err) { alert("That file is not a saved game."); return; }
+  localStorage.setItem(SAVE_KEY, text);
+  continueSaved(text);
+};
+$("btnMenu").onclick = () => { if (gameRunning && !confirm("Go back to the menu? Your game is autosaved after every round.")) return; location.reload(); };
+$("btnHelp").onclick = () => {
+  const lines = [
+    "HOW TO PLAY",
+    "  Each round:  Enter plays it | t = pick your team | m = change tactics | p 5 = see player 5 | h = help",
+    "  Pick your team (t): type two numbers to swap two players (e.g. 3 19 brings bench player 19 in for player 3),",
+    "    r 3 = rest player 3 for two rounds (no mood cost), u = back to the coach's picks, Enter = done.",
+    "  In a match: o = orders (tactics, interchange, swap, swingman, tag, rotate), q = end of quarter, x = final siren.",
+    "  Off-season: contracts, free agency, the TRADE PERIOD (t = trade, 3 = three-club trade, i = offers inbox), then the draft.",
+    "  Your game autosaves after every round. Use 'Download save' to keep a copy."
+  ];
+  if (!$("game").classList.contains("active")) alert(lines.join("\n")); else for (const l of lines) appendLine(l, "h");
+};
+$("btnCopy").onclick = async () => {
+  try { await navigator.clipboard.writeText(transcript.join("\n")); toast("Copied"); } catch (e) { alert("Could not copy automatically."); }
+};
+$("btnSave").onclick = () => {
+  const text = localStorage.getItem(SAVE_KEY);
+  if (!text) { alert("Nothing saved yet -- play a round first."); return; }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+  a.download = "afl-manager-save.json"; a.click();
+};
+
 boot();
 </script>
-</body></html>
+</body>
+</html>
